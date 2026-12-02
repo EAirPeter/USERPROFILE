@@ -69,6 +69,8 @@ std::atomic<bool>			bAtomicComplete{false};
 
 #### Includes
 
+- Write all `#include` paths relative to an include directory rather than the current file's directory (for example, inside `Private/RayTracing/`, write `#include "RayTracing/RayTracingStaticMeshResources.h"` rather than `#include "RayTracingStaticMeshResources.h"`).
+- Use quoted includes (`#include "..."`) for Unreal Engine and project headers; reserve angle-bracket includes (`#include <...>`) strictly for system, standard-library, and third-party headers.
 - In a `.cpp` file with a matching `.h` file, include that matching header first, regardless of its path prefix. Separate it from all other includes with exactly one blank line. Apply the remaining include-order rules only after this matching-header block.
 - Include order rule: headers without a subdirectory prefix come first, then headers with subdirectory prefixes; within each group, sort in ascending, case-insensitive lexicographical order. Keep these groups contiguous without an extra blank line between them.
 - Place angle-bracket includes (`#include <...>`) after the regular quoted includes (`#include "..."`). Separate the two groups with exactly one blank line.
@@ -79,6 +81,7 @@ std::atomic<bool>			bAtomicComplete{false};
 
 #include "FoliageType.h"
 #include "Async/Fundamental/Scheduler.h"
+#include "Components/MeshComponent.h"
 #include "Engine/CollisionProfile.h"
 #include "Engine/RayTracingMeshAsset.h"
 
