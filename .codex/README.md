@@ -1,26 +1,18 @@
-# Personal Codex setup
+# Personal Agent Setup
 
-Personal preferences, instructions, and skills shared across my computers.
+Single center for personal preferences, instructions, reference docs, and skills shared across computers and coding agents. This directory keeps the `.codex` name for compatibility with existing Codex links; it does not apply only to Codex, but serves as the shared setup center for any coding agent.
 
-Use relative paths, environment variables, or runtime path discovery in shared docs and skills. Keep machine-specific references in the local Codex setup.
+Use relative paths, environment variables, or runtime path discovery in shared docs and skills. Keep machine-specific references in each agent's local setup.
 
-## Contents
+## Shared Contents
 
-- [config.toml](config.toml) stores desktop appearance and input preferences and the TUI status line.
 - [AGENTS.md](AGENTS.md) contains global instructions and links to the Python, Unreal Engine, and WinDbg references in [docs/](docs/).
+- [docs/](docs/) contains on-demand technical reference guides (`Python.md`, `UnrealEngine.md`, `WinDbg.md`).
 - [skills/](skills/) contains `karpathy-guidelines`, `p4-safe-workflow`, and `powershell-safe-invocation`.
 
-## Set up on Windows
+## Per-Agent Setup
 
-Codex home defaults to `~/.codex`, where `~` is your Windows user profile directory. Use the directory specified by `CODEX_HOME` if it is set.
+Follow only the subfolder for the agent(s) being set up on this machine, and do not modify other agents' home directories.
 
-Before replacing a file or link, compare the file contents or link target with the intended setup. Review any differing local instructions before replacing them.
-
-1. Merge the tracked [config.toml](config.toml) into `config.toml` in Codex home. Keep machine-specific settings in the local file.
-2. In Codex home, create an `AGENTS.md` file symlink to the tracked [AGENTS.md](AGENTS.md) and a `docs` directory junction to the tracked [docs/](docs/) folder. The relative links in the global instructions resolve through that junction.
-3. Link the three [skill folders](skills/) into `~/.agents/skills/` using a directory junction for each skill. Reuse any existing link that Codex already discovers and that points to the corresponding folder in this checkout. Follow each skill's setup instructions for any required tools.
-4. Restart Codex.
-
-Updating this checkout refreshes the linked instructions, docs, and skills. Merge changes to the tracked `config.toml` into the local file when updating preferences.
-
-See the official documentation for [configuration locations](https://learn.chatgpt.com/docs/config-file/config-basic) and [personal skill locations](https://learn.chatgpt.com/docs/build-skills).
+- [codex/](codex/README.md) contains Codex preferences ([codex/config.toml](codex/config.toml)) and Windows setup instructions.
+- [antigravity/](antigravity/README.md) contains the Antigravity plugin manifest ([antigravity/plugin.json](antigravity/plugin.json)) and Windows setup instructions.
